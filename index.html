@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>George McIntire</title>
+<meta name="claude:search" content="A one-page personal website for an independent data science and AI consultant. It shows a featured case study on anomaly detection for bridge vibration sensors, other client work, past roles, skills and education, with a contact section. Styled like an engineering datasheet with a cobalt title strip and a drawn sensor signal. Also known as a portfolio, consultant homepage or freelance profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a consultant's homepage, calm and exact
+   IDEA an engineering datasheet for one person's practice
+   PICTURE eight sensor channels with the anomaly score beneath, one spike flagged
+   COLOUR white ground, ink, cobalt strip and fields, pale cobalt zones, one warm flag
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT cobalt strip with name over a full-width signal; phone stacks name, signal, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e9ecf7);--mute:light-dark(#4a5068,#a3aac2);--cob:#1240e0;--cobt:light-dark(#1240e0,#7d9bff);--zone:light-dark(#eef2ff,#121a33);--rule:light-dark(#d5dbef,#262f4d);--flag:light-dark(#d9480f,#ff8a4c);--trace:light-dark(#8693c4,#4d5a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--cobt)}
+a:focus-visible{outline:3px solid var(--flag);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:56px}
+nav b{font-family:"Space Grotesk",sans-serif;font-weight:600;margin-right:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;padding:12px 2px;font-size:15px;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--cob);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lede{font-size:19px;line-height:1.5;margin:18px 0 0;max-width:34ch}
+.hero .meta{display:grid;gap:10px;font-size:15px;align-self:end}
+.hero .meta div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.3);padding-top:8px}
+.hero .meta span:first-child{opacity:.75}
+.hero .meta span:last-child{text-align:right}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.solid{background:#fff;color:#0b1a5c}
+.btn.line{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn:hover{filter:brightness(.94)}
+.sig{margin-top:clamp(28px,4vw,48px);background:var(--bg);border-radius:6px 6px 0 0;padding:16px 18px 8px;color:var(--ink)}
+.sig .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--mute)}
+.fig{position:relative;height:clamp(280px,32vw,380px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px 48px;margin-bottom:32px;align-items:end}
+.sec-h p{margin:0;color:var(--mute)}
+.case{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 48px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:28px}
+.figs div{background:var(--zone);padding:16px}
+.figs strong{display:block;font:600 clamp(28px,3vw,36px)/1.1 "Space Grotesk",sans-serif;color:var(--cobt);white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.pipe{list-style:none;margin:0;padding:0;counter-reset:s;border-left:2px solid var(--cobt)}
+.pipe li{position:relative;padding:0 0 22px 24px}
+.pipe li:last-child{padding-bottom:0}
+.pipe li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cobt)}
+.pipe li.hot::before{background:var(--flag);border-color:var(--flag)}
+.pipe h3{margin-bottom:4px}
+.pipe p{margin:0;color:var(--mute);font-size:15.5px}
+.side{background:var(--zone);padding:24px;border-top:3px solid var(--cob);align-self:start}
+.side h3{margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.tags li{font-size:14px;padding:4px 10px;border:1px solid var(--rule);background:var(--bg);border-radius:3px;white-space:nowrap}
+.side p{font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.grid article{background:var(--bg);padding:24px}
+.grid .k{font-size:14px;color:var(--cobt);font-weight:600;margin-bottom:8px}
+.grid h3{margin-bottom:8px}
+.grid p{margin:0;color:var(--mute);font-size:15.5px}
+.zone{background:var(--zone)}
+.hist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--rule)}
+.row .when{font-size:14px;color:var(--mute);white-space:nowrap}
+.row h3{font-size:18px;margin-bottom:4px}
+.row ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15.5px}
+.skills{display:grid;gap:0}
+.skills div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.skills b{font-weight:600}
+.contact{background:var(--cob);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.contact p{opacity:.9;font-size:18px;margin-top:14px}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:48px;padding:0 16px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;color:#fff;text-decoration:none;font-weight:500}
+.links a:hover{background:rgba(255,255,255,.1)}
+.links span{opacity:.75;font-weight:400;overflow-wrap:anywhere;text-align:right}
+footer{background:var(--cob);color:#fff;opacity:.95;padding:18px max(5vw,16px);font-size:14px;border-top:1px solid rgba(255,255,255,.2)}
+@media(max-width:900px){.hero .top,.sec-h,.case,.hist,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links-n{display:none}.figs{grid-template-columns:minmax(0,1fr)}.row,.skills div{grid-template-columns:minmax(0,1fr)}.sig{padding:12px 10px 4px}}
+@media(prefers-reduced-motion:no-preference){.scan{animation:scan 9s linear infinite}}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(var(--sw,600px))}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>George McIntire</b><span class="links-n"><a href="#work">Work</a> &nbsp; <a href="#clients">Clients</a> &nbsp; <a href="#background">Background</a> &nbsp;</span><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Data science and AI systems that run in the real world</h1>
+<p class="lede">I'm an independent consultant. I build anomaly detection, forecasting and LLM tools, then ship them to production on AWS.</p>
+<div class="cta"><a class="btn solid" href="#contact">Start a project</a><a class="btn line" href="#work">See the bridge project</a></div>
+</div>
+<div class="meta">
+<div><span>Practice</span><span>GSM AI/Data Science Consulting</span></div>
+<div><span>Independent since</span><span>2022</span></div>
+<div><span>Training</span><span>UC Berkeley, MIMS (data science)</span></div>
+<div><span>Focus</span><span>ML in production, LLMs, analytics</span></div>
+</div>
+</div>
+<div class="sig">
+<div class="cap"><span>Illustration: eight sensor channels and the model's anomaly score beneath them</span><span>Chester Bridge monitoring</span></div>
+<div class="fig"><svg id="sig" role="img" aria-label="Eight vibration traces above an anomaly score line with one spike over the threshold, flagged for an engineer to review"></svg></div>
+</div>
+</div>
+</header>
+
+<section class="band" id="work">
+<div class="wrap">
+<div class="sec-h"><h2>Featured work: listening to a bridge</h2><p>Canetia, structural health monitoring of the Chester Bridge in Missouri. Client since February 2026.</p></div>
+<div class="case">
+<div>
+<div class="figs">
+<div><strong>8</strong><span>sensor channels, accelerometer and acoustic</span></div>
+<div><strong>24</strong><span>model versions in the MLflow registry</span></div>
+<div><strong>3.5×</strong><span>score inflation found and fixed in ingestion</span></div>
+</div>
+<ol class="pipe">
+<li><h3>Learn what normal sounds like</h3><p>Residual CNN autoencoders (TensorFlow/Keras) train on multi-channel STFT spectrograms. Reconstruction error flags unusual behavior for engineers to investigate.</p></li>
+<li><h3>Run it unattended</h3><p>Scheduled GPU inference on AWS with EventBridge, Lambda, SageMaker Processing, ECR, S3 and RDS PostgreSQL. Deploys are gated on automated smoke tests.</p></li>
+<li class="hot"><h3>Fix the number everyone relies on</h3><p>Found a data-ordering bug in the S3 ingestion pipeline that inflated anomaly scores about 3.5×. It was the largest single accuracy correction in the project.</p></li>
+<li><h3>Separate weather from real anomalies</h3><p>A correlation service compares scores against temperature, river discharge and weather (USGS, Open-Meteo) to split seasonal drift from what stays unexplained.</p></li>
+<li><h3>Explain it in plain language</h3><p>A stakeholder dashboard with an LLM summarizer turns daily scores into short reports. Guardrails stop it from making safety claims.</p></li>
+</ol>
+</div>
+<aside class="side">
+<h3>Stack</h3>
+<ul class="tags"><li>TensorFlow/Keras</li><li>SageMaker</li><li>Lambda</li><li>EventBridge</li><li>MLflow</li><li>Docker</li><li>PostgreSQL</li><li>InfluxDB</li><li>LLM summaries</li></ul>
+<h3>Validation</h3>
+<p>I'm partnering with UCSD structural engineers to validate the models on controlled hammer-test data.</p>
+<h3>Why it matters</h3>
+<p style="margin:0">Bridge inspectors can't watch sensor streams all day. The system watches for them, explains what changed, and stays quiet about what it can't know.</p>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="band zone" id="clients">
+<div class="wrap">
+<div class="sec-h"><h2>Other client work</h2><p>Projects since 2022 across trading, legal tech, health research and litigation.</p></div>
+<div class="grid">
+<article><div class="k">Commodities trading</div><h3>Price and sales forecasting</h3><p>Forecast market prices and sales trends across multiple regions, with interactive dashboards for the firm's stakeholders.</p></article>
+<article><div class="k">Legal tech</div><h3>LLM evaluation framework</h3><p>Designed and ran evaluation for a citation extraction and correction SaaS product, giving the team a repeatable way to measure and improve accuracy.</p></article>
+<article><div class="k">Generative AI</div><h3>Custom infographic generator</h3><p>Led a GenAI app with persistent memory (vector database RAG, DynamoDB), a Streamlit front end, RDS and EC2. Used in investor demos.</p></article>
+<article><div class="k">Civil litigation</div><h3>Expert data analysis witness</h3><p>Provided analysis that supported the defendant's legal strategy.</p></article>
+<article><div class="k">Ehlers-Danlos Society</div><h3>Delphi consensus survey</h3><p>Survey design, analysis and the formal report to build expert consensus on how Ehlers-Danlos syndrome is defined and diagnosed.</p></article>
+<article><div class="k">Your project</div><h3>Have messy data and a hard question?</h3><p>I take on scoped projects and ongoing work. <a href="#contact">Get in touch</a>.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="background">
+<div class="wrap">
+<div class="sec-h"><h2>Background</h2><p>Economics, then data visualization, then a data science master's at Berkeley.</p></div>
+<div class="hist">
+<div>
+<div class="row"><div class="when">2022 to now</div><div><h3>Founder, GSM AI/Data Science Consulting</h3><ul><li>Independent data science and AI consulting</li></ul></div></div>
+<div class="row"><div class="when">Summer 2021</div><div><h3>Data Science Intern, Twitter</h3><ul><li>Analyzed millions of user-reported tweets for terms of service violations with BigQuery and NER</li><li>Built a Looker Studio dashboard that guided where the Health team put resources</li></ul></div></div>
+<div class="row"><div class="when">2018 to 2020</div><div><h3>Data Visualization Analyst, Callisto Media</h3><ul><li>Plotly Dash KPI dashboard for marketing</li><li>Word2Vec classification of Amazon search terms and a keyphrase similarity score to find publishing opportunities</li></ul></div></div>
+<div class="row"><div class="when">Education</div><div><h3>UC Berkeley School of Information</h3><ul><li>Master of Information Management and Systems, data science focus, 2022</li><li>Occidental College, BA Economics, 2012</li></ul></div></div>
+</div>
+<div class="skills">
+<div><b>Languages</b><span>Python, SQL, R</span></div>
+<div><b>ML and data</b><span>TensorFlow/Keras, PyTorch, scikit-learn, Transformers, LangChain, MLflow, Pandas, Plotly, Matplotlib</span></div>
+<div><b>Cloud</b><span>AWS (SageMaker, Lambda, EventBridge, S3, RDS, ECR, EC2, DynamoDB), GCP, BigQuery, PostgreSQL, InfluxDB, Docker, Git</span></div>
+<div><b>Methods</b><span>Anomaly detection, time series and signal processing, deep learning, LLMs, RAG, LLM evaluation, NLP, MLOps, statistical modeling, causal inference, A/B testing, survey and experiment design, data visualization</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap">
+<div><h2>Let's talk about your data</h2><p>Tell me what you're trying to learn or build. I'll reply with whether I can help and how I'd start.</p></div>
+<div class="links">
+<a href="mailto:geo.mcintire@gmail.com">Email <span>geo.mcintire@gmail.com</span></a>
+<a href="https://github.com/GeorgeMcIntire">GitHub <span>github.com/GeorgeMcIntire</span></a>
+</div>
+</div>
+</section>
+<footer><div class="wrap">© 2026 George McIntire · GSM AI/Data Science Consulting</div></footer>
+
+<script>
+{
+const s=document.getElementById('sig');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const N=220,CH=8,SPK=0.72;
+const ch=[];for(let c=0;c<CH;c++){seed=11+c*97;const f=2+rnd()*4,ph=rnd()*6,a=[];for(let i=0;i<N;i++){const t=i/N;const burst=Math.exp(-(((t-SPK)/0.018)**2))*(c%3===0?2.6:1.6);a.push(Math.sin(t*f*12+ph)*0.35+(rnd()-.5)*0.7+(rnd()-.5)*burst*1.6)}ch.push(a)}
+seed=5;const sc=[];for(let i=0;i<N;i++){const t=i/N;sc.push(0.22+0.08*Math.sin(t*9)+rnd()*0.09+Math.exp(-(((t-SPK)/0.014)**2))*0.62)}
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight,L=W<520?8:64,R=12,top=6,split=H*0.64,sb=H-24;
+const x=i=>L+(W-L-R)*i/(N-1);
+const lane=(split-top)/CH;
+let o='';
+ch.forEach((a,c)=>{const y0=top+lane*(c+.5),amp=lane*0.42;o+=`<path d="${a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+(y0-v*amp/1.6).toFixed(1)).join('')}" fill="none" stroke="var(--trace)" stroke-width="1"/>`;if(W>=520)o+=`<text x="${L-10}" y="${y0+4}" text-anchor="end">ch ${c+1}</text>`});
+const sy=v=>sb-(v/1.0)*(sb-split-14);
+const th=0.5,ty=sy(th);
+o+=`<line x1="${L}" x2="${W-R}" y1="${split+4}" y2="${split+4}" stroke="var(--rule)"/>`;
+o+=`<line x1="${L}" x2="${W-R}" y1="${ty}" y2="${ty}" stroke="var(--flag)" stroke-dasharray="4 4"/>`;
+const pts=sc.map((v,i)=>x(i).toFixed(1)+' '+sy(v).toFixed(1));
+o+=`<path d="M${x(0)} ${sb}L${pts.join('L')}L${x(N-1)} ${sb}Z" fill="var(--cobt)" opacity=".16"/>`;
+o+=`<path d="M${pts.join('L')}" fill="none" stroke="var(--cobt)" stroke-width="2"/>`;
+const pi=sc.indexOf(Math.max(...sc)),px=x(pi),py=sy(sc[pi]);
+o+=`<rect x="${px-W*0.025}" y="${top}" width="${W*0.05}" height="${sb-top}" fill="var(--flag)" opacity=".1"/>`;
+o+=`<circle cx="${px}" cy="${py}" r="5" fill="var(--flag)"/>`;
+const lx=px-14;o+=`<text x="${lx}" y="${py+4}" text-anchor="end" style="fill:var(--flag);font-weight:600">${W<520?'Flagged':'Flagged for engineer review'}</text>`;
+if(W>=520){o+=`<text x="${L-10}" y="${(split+sb)/2+4}" text-anchor="end">score</text>`;o+=`<text x="${W-R}" y="${ty-6}" text-anchor="end">threshold</text>`}
+o+=`<text x="${L}" y="${H-4}">reconstruction error over one day</text>`;
+s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
